@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+/* ============================================================
+   SmartNotes AI — identité "Campus" (orange + teal)
+   À coller dans resources/css/app.css
+   - Supprimez l'ancien bloc "Cahier" (.seyes, --color-paper, --color-pen…)
+   - La ligne @import url(...) doit rester juste après @import 'tailwindcss';
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap');
+
+@theme {
+    --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+
+    --color-canvas: #f3f8f7;       /* fond de page */
+    --color-ink: #0b2b2e;          /* texte */
+    --color-line: #d3e3e1;         /* bordures */
+
+    --color-brand: #0e7c7b;        /* teal : action secondaire */
+    --color-brand-deep: #083c3f;   /* teal foncé : bandeaux */
+    --color-brand-soft: #d9f1ee;
+
+    --color-tang: #ff6b1a;         /* orange : action principale */
+    --color-tang-soft: #ffe5d1;
+
+    --color-sun: #ffc83d;          /* jaune */
+    --color-sun-soft: #fff2c7;
+
+    --color-berry: #c8275f;        /* framboise : erreurs, suppression */
+    --color-berry-soft: #fcdce7;
+
+    --color-azure: #1f6fbf;        /* bleu */
+    --color-azure-soft: #d9e9f9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* ============================================================
+   Sidebar — identité Campus
+   À coller TOUT EN BAS de resources/css/app.css
+   (après les variables :root / .dark du starter kit, pour les écraser)
+   ============================================================ */
+
+:root,
+.dark {
+    --sidebar: #083c3f;                    /* teal foncé, comme les bandeaux des pages */
+    --sidebar-foreground: #dff1ee;
+    --sidebar-primary: #ff6b1a;
+    --sidebar-primary-foreground: #0b2b2e;
+    --sidebar-accent: #0e5557;             /* survol */
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #14585a;
+    --sidebar-ring: #ff6b1a;
+}
+
+/* Boutons du menu : arrondis, et l'élément actif en orange */
+[data-sidebar='menu-button'] {
+    border-radius: 0.875rem;
+    font-weight: 500;
+}
+
+[data-sidebar='menu-button'][data-active='true'],
+[data-sidebar='menu-button'][data-active='true']:hover {
+    background: var(--color-tang);
+    color: var(--color-ink);
+    font-weight: 700;
+}
